@@ -3,7 +3,7 @@
 Open it anywhere, share it safely, upgrade without surprises.
 """
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 
 def classFactory(iface):  # noqa: N802 (nom imposé par QGIS)

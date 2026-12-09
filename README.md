@@ -2,7 +2,7 @@
 
 Extension QGIS qui vérifie qu'un projet s'ouvrira correctement sur un autre poste, répare ce qui peut l'être, l'empaquette pour le partage et prépare le passage à QGIS 4.
 
-Version : **1.0.2**. Compatible QGIS 3.40 à 4.x (testée sous QGIS 3.44).
+Version : **1.0.3**. Testée sous QGIS 3.40, 3.44 (Windows et Linux) et 4.4 (Linux).
 
 - Guide d'utilisation : [docs/guide_fr.md](docs/guide_fr.md) (English: [docs/guide_en.md](docs/guide_en.md))
 - Liste des contrôles : [docs/controles.md](docs/controles.md) (English: [docs/checks.md](docs/checks.md))
@@ -58,6 +58,6 @@ Analyse en tâche de fond (QgsTask), test de joignabilité des services en ligne
 
 ## English
 
-Project Doctor is a QGIS plugin that checks whether a project will open correctly on another computer, repairs what it can, packages the project for sharing and prepares the move to QGIS 4. Version 1.0.2 has 24 checks, one-click repairs with backup and undo, a Share tab (folder or ZIP), a QGIS 4 tab (plugin availability and Qt6 script scan), two Processing algorithms and an English and French interface. See [docs/guide_en.md](docs/guide_en.md) and [docs/checks.md](docs/checks.md).
+Project Doctor is a QGIS plugin that checks whether a project will open correctly on another computer, repairs what it can, packages the project for sharing and prepares the move to QGIS 4. Version 1.0.3 has 24 checks, one-click repairs with backup and undo, a Share tab (folder or ZIP), a QGIS 4 tab (plugin availability and Qt6 script scan), two Processing algorithms and an English and French interface. See [docs/guide_en.md](docs/guide_en.md) and [docs/checks.md](docs/checks.md).
 
 Licence GPL v2 ou ultérieure / GPL v2 or later.

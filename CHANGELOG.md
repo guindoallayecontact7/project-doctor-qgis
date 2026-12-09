@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (09/12/2026)
+
+Premiers essais dans l'intégration continue GitHub, sous Linux avec QGIS 3.40, 3.44 et 4.4 : les 68 tests et le test d'interface passent sur les trois versions.
+
+- Recherche de fichiers de remplacement : le nom du fichier est extrait quel que soit le séparateur, pour les chemins Windows (« X:\… ») lus sous Linux ou macOS.
+- Onglet QGIS 4 : sous QGIS 4, `Qt.AlignLeft` n'existe plus ; l'analyse propose `Qt.AlignmentFlag.AlignLeft` au lieu de dire seulement que le nom n'existe pas.
+
 ## 1.0.2 (09/12/2026, non publiée)
 
 Retours du test sur le projet Rotocu (112 couches).
