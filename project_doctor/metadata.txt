@@ -1,0 +1,27 @@
+[general]
+name=Project Doctor
+qgisMinimumVersion=3.40
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Checks a QGIS project for broken data sources, missing fonts and SVG symbols, absolute paths and other portability problems, repairs what it can, packages the project for sharing and prepares it for QGIS 4.
+about=Project Doctor examines the open project and tells you whether it will open correctly on another computer. It finds layers whose source is missing and offers to relink them to files with the same name found near the project, detects temporary layers that will be lost, absolute paths, data on other drives or outside the project folder, database passwords stored in the project, layers without a coordinate reference system, fonts that are not installed and SVG or image symbols that cannot be found, in layer styles and print layouts. Version 1.0 adds performance checks (large rasters without pyramids, large layers without a spatial index, shapefiles close to the format limits), data quality checks (invalid geometries, empty layers), layout items that refer to removed layers, measurements made in degrees, project variables pointing to local paths, expression functions and Python modules from missing plugins, and Processing models calling unavailable algorithms. Each finding comes with a plain explanation and, when possible, a one-click repair. A backup copy of the project is made before any repair (the last 20 are kept) and the last repairs can be undone. Results can be exported as an HTML or JSON report. The Share tab copies the project with its data, SVG and images into a folder or a ZIP file, optionally converting vector layers into a single GeoPackage and removing database passwords; a README lists the layers and fonts, and the package is reopened and checked. The QGIS 4 tab compares the plugins installed on the computer and those used by the project with the official list of plugins published for QGIS 4, suggests alternatives for some missing ones, and scans Processing scripts, expression functions, startup.py, project macros or any folder for Qt5 code that Qt6 no longer accepts. Two Processing algorithms (diagnose, package) run the same work in models, batch mode or qgis_process. The interface is in English and French. Everything runs locally: no account, no online service; the plugin list for QGIS 4 is downloaded from plugins.qgis.org only when you ask for it and kept for 7 days.
+version=1.0.2
+author=Allaye GUINDO
+email=guindo.allaye.contact@gmail.com
+tracker=https://github.com/guindoallayecontact7/project-doctor-qgis/issues
+repository=https://github.com/guindoallayecontact7/project-doctor-qgis
+homepage=https://github.com/guindoallayecontact7/project-doctor-qgis
+category=Plugins
+icon=icon.png
+tags=project,processing,performance,geometry,qgis 4,migration,qt6,plugins,broken layers,missing layers,repair,relink,package,zip,geopackage,portable,share,fonts,svg,paths,audit,quality
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=yes
+changelog=1.0.2 - New check SRC-07: layers stored outside the project folder (they open here but will be missing when the folder is shared). Shapefile field names of 10 characters reported once for the whole project, standard KML names ignored. Empty temporary layers are a warning, not a problem to fix. Package summary with correct French plurals; a failed package no longer reports « Package created ».
+    1.0.1 - Fixed a crash when the project has a print layout with a legend (found on a real 112-layer project).
+    1.0.0 - New checks: rasters without pyramids and large layers without spatial index (with repairs), shapefile size and field name limits, invalid geometries, empty layers, layouts referring to removed layers, layers reprojected on the fly, measurements in degrees, project variables with local paths, unknown expression functions and missing Python modules, plugins used by the project but not published for QGIS 4, Processing models calling unavailable algorithms. Processing provider with Diagnose project and Package project for sharing algorithms. French translation. User guide and list of checks.
+    0.4.0 - QGIS 4 tab: installed and project plugins compared with the official list for QGIS 4.4 (or the running QGIS 4 version), cached 7 days and usable offline; alternatives for some missing plugins; static scan of profile scripts, project macros or a folder for Qt5-only code (unscoped enums, exec_, QVariant types, PyQt5 imports, QRegExp, QtWebKit).
+    0.3.0 - Share tab: package the project into a folder or a ZIP file with its data, SVG and images; optional single GeoPackage; temporary layers saved in the package; database passwords removed; README with layers, original sources and fonts; the package is reopened and checked. The open project is not changed.
+    0.2.0 - Font replacement (labels, rule-based labels, font markers, layout labels, scale bars, legends); missing SVG and images relinked; new check CAR-03 for SVG and images outside the project folder, copied into it in one click; relink of a whole folder of missing layers; choice dialogs when several files match; undo of the last repairs; only the last 20 backups are kept.
+    0.1.0 - First experimental version: diagnosis panel (sources, temporary layers, paths, passwords, CRS, fonts, SVG and images), relink of missing layers, relative paths, saving temporary layers to GeoPackage, backup before each repair, HTML report.

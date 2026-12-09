@@ -1,0 +1,18 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  qgis:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["qgis/qgis:3.40", "qgis/qgis:3.44", "qgis/qgis:4.4"]
+    container: ${{ matrix.image }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and integration tests
+        run: cd tests && python3 -m unittest discover -s . -p "test_*.py" -v
+      - name: Panel smoke test
+        run: cd tests && xvfb-run -a python3 gui_smoke.py || python3 gui_smoke.py
