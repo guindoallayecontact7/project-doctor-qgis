@@ -94,6 +94,23 @@ def _enum_name(cls, attr: str) -> str:
                  and getattr(getattr(cls, a), attr, None) is not None), "")
 
 
+def _enum_holding(cls, attr: str) -> str:
+    """Sous Qt6, ``Qt.AlignLeft`` n'existe plus : chercher l'énumération imbriquée qui contient
+    ``attr`` (``Qt.AlignmentFlag``) pour proposer le nom complet."""
+    for a in dir(cls):
+        if a.startswith("_"):
+            continue
+        try:
+            sub = getattr(cls, a, None)
+        # attribut illisible : on passe au suivant
+        except Exception:  # nosec B112
+            continue
+        # sous PyQt6, chaque énumération est une classe enum qui liste ses valeurs dans __members__
+        if isinstance(sub, type) and attr in getattr(sub, "__members__", {}):
+            return a
+    return ""
+
+
 def scan_source(src: str, path: str = "<script>") -> List[ScriptIssue]:
     try:
         tree = ast.parse(src)
@@ -138,7 +155,11 @@ def scan_source(src: str, path: str = "<script>") -> List[ScriptIssue]:
             if not isinstance(cls, type):
                 continue
             if qt6 and not hasattr(cls, n.attr):
-                issues.append(ScriptIssue(path, n.lineno, tr('{base}.{attr} does not exist in this version of QGIS (Qt6).', base=base, attr=n.attr)))
+                ename = _enum_holding(cls, n.attr)
+                if ename:
+                    issues.append(ScriptIssue(path, n.lineno, tr('{base}.{attr}: write {base}.{ename}.{attr} (Qt6 needs the enumeration name).', base=base, attr=n.attr, ename=ename)))
+                else:
+                    issues.append(ScriptIssue(path, n.lineno, tr('{base}.{attr} does not exist in this version of QGIS (Qt6).', base=base, attr=n.attr)))
                 continue
             ename = _enum_name(cls, n.attr)
             if ename:

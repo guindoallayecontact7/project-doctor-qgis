@@ -24,8 +24,18 @@ def start_qgis():
     if QgsApplication.instance() is None:
         _APP = QgsApplication([], False)
         _APP.initQgis()
+        # arrêt propre avant la destruction de l'interpréteur : sans lui, QGIS 4 (Qt6)
+        # plante à la sortie (code 139) une fois tous les tests réussis
+        import atexit
+        atexit.register(_stop_qgis)
     from project_doctor.checks import load_all
     load_all()
+
+
+def _stop_qgis():
+    QgsProject.instance().clear()
+    if _APP is not None:
+        _APP.exitQgis()
 
 
 def memory_points(name="points", crs="EPSG:4326", n=3):

@@ -2,6 +2,7 @@
 et réaffectation de la source."""
 
 import os
+import re
 from typing import Iterable, List
 
 MAX_FILES = 50000          # limite de fichiers parcourus par recherche
@@ -28,7 +29,9 @@ def search_roots(project_dir: str, missing_path: str, extra: Iterable[str] = ())
 
 def find_candidates(missing_path: str, roots: Iterable[str], max_files: int = MAX_FILES) -> List[str]:
     """Fichiers portant le même nom (sans tenir compte de la casse) que le fichier manquant."""
-    target = os.path.basename(missing_path).lower()
+    # séparateurs \ et / : un projet enregistré sous Windows garde des chemins « X:\... »
+    # que os.path.basename ne coupe pas sous Linux ou macOS
+    target = re.split(r"[\\/]", missing_path or "")[-1].lower()
     if not target:
         return []
     found, seen, scanned = [], set(), 0
