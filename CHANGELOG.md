@@ -1,6 +1,6 @@
 # Changelog
 
-## Non publié
+## 1.0.4 (09/12/2026)
 
 - Panneau Diagnostic : le texte des constats prend toute la largeur libre ; les boutons de réparation ne le tronquent plus.
 - GIF de démonstration dans le README (`docs/demo.gif`, refait par `scripts/demo_gif.py`).
