@@ -4,6 +4,8 @@ Extension QGIS qui vérifie qu'un projet s'ouvrira correctement sur un autre pos
 
 Version : **1.0.3**. Testée sous QGIS 3.40, 3.44 (Windows et Linux) et 4.4 (Linux).
 
+![Démonstration : analyse d'un projet cassé, réparations, paquet à partager et onglet QGIS 4](docs/demo.gif)
+
 - Guide d'utilisation : [docs/guide_fr.md](docs/guide_fr.md) (English: [docs/guide_en.md](docs/guide_en.md))
 - Liste des contrôles : [docs/controles.md](docs/controles.md) (English: [docs/checks.md](docs/checks.md))
 
@@ -46,6 +48,7 @@ Les textes de l'interface sont écrits en anglais et passent par `tr()` (ou `N_(
 run_tests.bat                      tests avec le Python de QGIS 3.44 (sans écran)
 scripts\check_release.bat          Flake8, Bandit, detect-secrets, énumérations Qt6
 python scripts\build_zip.py        zip dans dist/
+python-qgis-ltr.bat scripts\demo_gif.py   GIF de démonstration docs/demo.gif
 ```
 
 L'intégration continue (`.github/workflows/tests.yml`) lance les tests sur les images Docker QGIS 3.40, 3.44 et 4.4.

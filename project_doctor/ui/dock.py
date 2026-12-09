@@ -5,7 +5,7 @@ import os
 from qgis.core import Qgis, QgsApplication, QgsMessageLog, QgsProject
 from qgis.PyQt.QtCore import Qt, QUrl
 from qgis.PyQt.QtGui import QColor, QDesktopServices
-from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel,
+from qgis.PyQt.QtWidgets import (QDockWidget, QFileDialog, QFrame, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
                                  QMessageBox, QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from ..core.context import build_context
@@ -75,6 +75,11 @@ class DoctorDock(QDockWidget):
         self.tree.setHeaderHidden(True)
         self.tree.setColumnCount(2)
         self.tree.setWordWrap(True)
+        # le texte du constat prend la place libre, la colonne des boutons garde sa largeur utile
+        head = self.tree.header()
+        head.setStretchLastSection(False)
+        head.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        head.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
         lay.addWidget(self.tree, 1)
 
         self.status = QLabel(tr('A backup copy of the project file is made before each repair.'))
@@ -136,7 +141,6 @@ class DoctorDock(QDockWidget):
                 btn = QPushButton(f.fix.label)
                 btn.clicked.connect(lambda _=False, fd=f: self.apply_fix(fd))
                 self.tree.setItemWidget(it, 1, btn)
-        self.tree.resizeColumnToContents(1)
         if rep.checks_failed:
             self.status.setText(tr('{n} check(s) could not run; see the Project Doctor log.', n=len(rep.checks_failed)))
         elif not rep.findings:
